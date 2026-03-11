@@ -1,171 +1,116 @@
-<div align="center">
-  <img src="docs/banner.svg" alt="Client Evaluator Banner" width="100%">
-</div>
+# Client Evaluator
 
-<div align="center">
-  
-  [![Version](https://img.shields.io/badge/version-1.0.0-blue.svg)](https://github.com/lizuyi-6/client-evaluator)
-  [![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
-  [![Node](https://img.shields.io/badge/node-%3E%3D18.0.0-brightgreen.svg)](https://nodejs.org)
-  [![Made by Visularity](https://img.shields.io/badge/made%20by-Visularity-purple.svg)](https://visularity.cn)
-  
-</div>
-
-<p align="center">
-  <b>AI驱动的项目需求分析和智能报价工具</b><br>
-  <sub>专为杭州视界奇点科技有限公司设计</sub>
-</p>
+AI-driven project requirements analysis and intelligent quoting tool for digital agencies.
 
 ---
 
-## 📑 目录
+## Overview
 
-- [✨ 功能特性](#-功能特性)
-- [🚀 快速开始](#-快速开始)
-- [📊 工作流程](#-工作流程)
-- [🏗️ 架构设计](#️-架构设计)
-- [📁 项目结构](#-项目结构)
-- [💡 使用示例](#-使用示例)
-- [🔧 配置说明](#-配置说明)
-- [📈 API 文档](#-api-文档)
-- [🎯 开发计划](#-开发计划)
+Client Evaluator automates the process of analyzing client requirements, estimating project scope, and generating professional quotes. Built for agencies that need to quickly assess project feasibility and provide accurate pricing estimates.
 
----
-
-## ✨ 功能特性
-
-<table>
-<tr>
-<td width="50%">
-
-### 🤖 AI 智能解析
-自动识别项目类型：
-- 🌐 网站开发
-- 📱 小程序
-- 🎨 品牌设计
-- 🎮 3D展示
-- 📲 APP开发
-
-</td>
-<td width="50%">
-
-### 📊 功能点提取
-从需求描述中智能提取：
-- 核心功能模块
-- 技术需求
-- 集成需求
-- 特殊要求
-
-</td>
-</tr>
-<tr>
-<td width="50%">
-
-### 💰 智能报价
-基于历史项目库匹配：
-- 参考报价区间
-- 工时预估
-- 风险评估
-
-</td>
-<td width="50%">
-
-### 📋 飞书集成
-自动化数据管理：
-- 多维表格存储
-- 团队协作
-- 进度追踪
-
-</td>
-</tr>
-</table>
+| Feature | Description |
+|---------|-------------|
+| Requirement Analysis | Automatically identifies project type and extracts key functional requirements |
+| Smart Estimation | Calculates estimated hours and price ranges based on historical project data |
+| Question Generation | Produces clarification questions to refine the assessment |
+| Feishu Integration | Seamlessly stores evaluations in Bitable for team collaboration |
 
 ---
 
-## 🚀 快速开始
+## Quick Start
 
-### 安装
+### Prerequisites
+
+- Node.js >= 16.0.0
+- npm or yarn
+
+### Installation
 
 ```bash
 cd projects/client-evaluator
 npm install
 ```
 
-### 基础用法
+### Basic Usage
 
 ```bash
-# 方式1：命令行参数
-node src/evaluator.js "客户名称" "需求描述文本"
+# Method 1: Command line arguments
+node src/evaluator.js "Client Name" "Project description text"
 
-# 方式2：从文件读取
-node src/evaluator.js "客户名称" ./requirements.txt
+# Method 2: Read from file
+node src/evaluator.js "Client Name" ./requirements.txt
 
-# 方式3：交互式
+# Method 3: Interactive mode
 npm run interactive
 
-# 方式4：运行测试示例
+# Method 4: Run test examples
 npm test
+```
+
+### Example
+
+```bash
+node src/evaluator.js "ABC Technology" \
+  "We need a corporate website with product showcase, news updates, and contact form. Modern and minimalist style preferred."
 ```
 
 ---
 
-## 📊 工作流程
+## Architecture
 
 ```mermaid
 flowchart TB
-    A[📝 客户需求输入] --> B{需求类型判断}
-    B -->|文本输入| C[直接解析]
-    B -->|文件输入| D[读取文件]
-    B -->|交互式| E[引导输入]
+    A[Client Input] --> B{Input Type}
+    B -->|Text| C[Direct Parse]
+    B -->|File| D[File Reader]
+    B -->|Interactive| E[Guided Input]
     
     C --> F[RequirementParser]
     D --> F
     E --> F
     
-    F --> G[🔍 项目类型识别]
-    G --> H[📌 功能点提取]
-    H --> I[❓ 问题生成]
+    F --> G[Project Type Detection]
+    G --> H[Feature Extraction]
+    H --> I[Question Generation]
     
     I --> J[PriceCalculator]
-    J --> K[⏱️ 工时估算]
-    K --> L[💰 报价计算]
+    J --> K[Hour Estimation]
+    K --> L[Quote Calculation]
     
-    L --> M[📋 评估报告生成]
-    M --> N{是否保存到飞书?}
-    N -->|是| O[💾 写入多维表格]
-    N -->|否| P[📄 本地保存]
+    L --> M[Report Generation]
+    M --> N{Save to Feishu?}
+    N -->|Yes| O[Bitable Storage]
+    N -->|No| P[Local Save]
     
-    O --> Q[✅ 完成]
+    O --> Q[Complete]
     P --> Q
 ```
 
----
-
-## 🏗️ 架构设计
+### Core Components
 
 ```mermaid
 graph LR
-    subgraph 输入层
-        A1[命令行参数]
-        A2[文件输入]
-        A3[交互式输入]
+    subgraph Input
+        A1[CLI Arguments]
+        A2[File Input]
+        A3[Interactive Mode]
     end
     
-    subgraph 核心层
-        B1[RequirementParser<br/>需求解析器]
-        B2[PriceCalculator<br/>报价计算器]
-        B3[ClientEvaluator<br/>主评估器]
+    subgraph Core
+        B1[RequirementParser]
+        B2[PriceCalculator]
+        B3[ClientEvaluator]
     end
     
-    subgraph 数据层
-        C1[历史项目库]
-        C2[配置管理]
-        C3[报告存储]
+    subgraph Data
+        C1[Project History]
+        C2[Configuration]
+        C3[Report Storage]
     end
     
-    subgraph 集成层
-        D1[飞书多维表格]
-        D2[本地文件系统]
+    subgraph Integration
+        D1[Feishu Bitable]
+        D2[Local Filesystem]
     end
     
     A1 --> B3
@@ -186,225 +131,177 @@ graph LR
 
 ---
 
-## 📁 项目结构
+## Supported Project Types
 
-```
-client-evaluator/
-├── 📂 src/
-│   └── 📄 evaluator.js          # 核心评估脚本
-├── 📂 test/
-│   ├── 📄 test-cases.json       # 测试用例
-│   └── 📂 examples/             # 示例需求文件
-├── 📂 reports/                  # 生成的报告（自动创建）
-├── 📂 docs/                     # 文档和资源
-├── 📄 package.json
-├── 📄 .env.example
-└── 📄 README.md
-```
+| Type | Base Hours | Hourly Rate Range |
+|------|-----------|-------------------|
+| Website Development | 80h | CNY 150-250 |
+| Mini Program | 100h | CNY 200-350 |
+| Brand Design | 60h | CNY 120-200 |
+| 3D Visualization | 120h | CNY 180-300 |
+| App Development | 300h | CNY 250-400 |
+| H5 Marketing Page | 30h | CNY 150-250 |
+| AI Application | 150h | CNY 200-400 |
 
 ---
 
-## 💡 使用示例
+## Configuration
 
-### 命令行调用
+### Feishu Bitable Setup
 
-```bash
-# 评估一个网站项目
-node src/evaluator.js "ABC科技" "我们需要一个企业官网，要有产品展示、新闻动态、联系我们功能，风格要简约现代。"
+| Setting | Value |
+|---------|-------|
+| Table Name | Client Requirements Database |
+| Token | `BKgDbgHcTahR1YsxC6xcW4fongh` |
+| URL | [Open Bitable](https://tcnii2lehoms.feishu.cn/base/BKgDbgHcTahR1YsxC6xcW4fongh) |
 
-# 评估小程序项目
-node src/evaluator.js "XYZ零售" "想要一个电商小程序，包含商品浏览、购物车、微信支付、订单管理功能。"
-```
+### Data Schema
 
-### 输出示例
+| Field | Type | Description |
+|-------|------|-------------|
+| Client Name | Text | Company or individual name |
+| Requirements | Text | Original requirement description |
+| Project Type | Single Select | Website/Mini Program/Brand Design/3D/App/Other |
+| Estimated Hours | Number | Estimated development/design hours |
+| Quote Range | Text | Reference price range |
+| Status | Single Select | Pending/Evaluating/Quoted/Closed/Lost |
 
-```
-========================================
-         📋 客户需求评估报告
-========================================
-
-📋 基本信息
-  客户名称: ABC科技
-  评估时间: 2026/3/11 16:20:00
-  当前状态: 待评估
-
-🎯 项目分析
-  项目类型: 网站开发
-  
-  关键功能点:
-    • 内容管理
-    • 搜索功能
-    • 数据统计
-
-⏱️  工时与报价
-  预估工时: 92 小时
-  报价范围: ¥18,000 - ¥30,000
-
-❓ 待确认问题
-  1. 项目的预期交付时间是什么？
-  2. 是否有参考案例或竞品网站？
-  3. 是否需要后台管理系统？
-  4. 是否需要SEO优化？
-
-📊 参考依据
-  匹配历史项目: 企业官网 + 响应式设计
-  基础报价: ¥15,000 - ¥25,000
-
-========================================
-```
-
-<details>
-<summary>📸 查看更多报告截图示意</summary>
-
-### 电商小程序评估
-
-```
-========================================
-         📋 客户需求评估报告
-========================================
-
-📋 基本信息
-  客户名称: XYZ零售
-  评估时间: 2026/3/11 17:45:00
-  当前状态: 待评估
-
-🎯 项目分析
-  项目类型: 小程序
-  
-  关键功能点:
-    • 商品展示
-    • 购物车系统
-    • 支付集成
-    • 订单管理
-
-⏱️  工时与报价
-  预估工时: 120 小时
-  报价范围: ¥30,000 - ¥50,000
-
-========================================
-```
-
-</details>
-
----
-
-## 🔧 配置说明
-
-### 飞书多维表格配置
-
-| 项目 | 信息 |
-|------|------|
-| **名称** | 客户需求评估库 |
-| **Token** | `BKgDbgHcTahR1YsxC6xcW4fongh` |
-| **URL** | [打开多维表格](https://tcnii2lehoms.feishu.cn/base/BKgDbgHcTahR1YsxC6xcW4fongh) |
-
-### 数据表字段
-
-| 字段名 | 类型 | 说明 |
-|--------|------|------|
-| 客户名称 | 文本 | 客户公司或个人名称 |
-| 需求描述 | 文本 | 原始需求描述 |
-| 项目类型 | 单选 | 网站开发/小程序/品牌设计/3D展示/APP开发/其他 |
-| 预估工时 | 数字 | 预估开发/设计工时（小时） |
-| 报价范围 | 文本 | 参考报价区间 |
-| 状态 | 单选 | 待评估/评估中/已报价/已成交/已流失 |
-
-### 环境变量
+### Environment Variables
 
 ```bash
-# 创建 .env 文件
+# Create .env file
 cp .env.example .env
 
-# 编辑 .env
+# Edit .env
 FEISHU_ACCESS_TOKEN=your_access_token_here
 ```
 
 ---
 
-## 📈 API 文档
+## API Reference
 
-### RequirementParser（需求解析器）
+### RequirementParser
 
 ```javascript
 const { RequirementParser } = require('./src/evaluator');
 const parser = new RequirementParser();
 
-// 检测项目类型
-const type = parser.detectType('需要一个小程序商城');
-// → '小程序'
+// Detect project type
+const type = parser.detectType('Need a mini program store');
+// Returns: 'Mini Program'
 
-// 提取功能点
-const features = parser.extractFeatures('需要登录、支付、订单管理');
-// → ['用户系统', '支付功能', '内容管理']
+// Extract features
+const features = parser.extractFeatures('Need login, payment, order management');
+// Returns: ['User System', 'Payment', 'Content Management']
 
-// 生成问题清单
-const questions = parser.generateQuestions('小程序', ['支付功能']);
-// → ['需要支持哪些支付方式？', '是否有已签约的支付服务商？', ...]
+// Generate questions
+const questions = parser.generateQuestions('Mini Program', ['Payment']);
+// Returns: ['Which payment methods to support?', ...]
 ```
 
-### PriceCalculator（报价计算器）
+### PriceCalculator
 
 ```javascript
 const { PriceCalculator } = require('./src/evaluator');
 const calc = new PriceCalculator();
 
-const result = calc.calculate('小程序', ['支付功能', '用户系统']);
-// → { estimatedHours: 120, priceRange: '30000-50000', referenceProject: {...} }
+const result = calc.calculate('Mini Program', ['Payment', 'User System']);
+// Returns: { 
+//   estimatedHours: 120, 
+//   priceRange: '30000-50000',
+//   referenceProject: {...} 
+// }
 ```
 
-### ClientEvaluator（主评估器）
+### ClientEvaluator
 
 ```javascript
 const { ClientEvaluator } = require('./src/evaluator');
 const evaluator = new ClientEvaluator();
 
-// 单条评估
-const report = await evaluator.evaluate('客户名', '需求描述');
+// Single evaluation
+const report = await evaluator.evaluate('Client Name', 'Requirements description');
 
-// 批量评估
+// Batch evaluation
 const reports = await evaluator.batchEvaluate([
-  { clientName: '客户A', description: '...' },
-  { clientName: '客户B', description: '...' }
+  { clientName: 'Client A', description: '...' },
+  { clientName: 'Client B', description: '...' }
 ]);
 ```
 
 ---
 
-## 📊 历史项目参考数据
+## Example Output
 
-| 项目类型 | 功能特点 | 工时 | 报价范围 |
-|----------|----------|------|----------|
-| 🌐 网站开发 | 企业官网 | 80h | ¥15,000-25,000 |
-| 🌐 网站开发 | 电商网站 | 200h | ¥50,000-80,000 |
-| 📱 小程序 | 商城小程序 | 120h | ¥30,000-50,000 |
-| 📱 小程序 | 展示小程序 | 60h | ¥15,000-25,000 |
-| 🎨 品牌设计 | Logo设计 | 40h | ¥8,000-15,000 |
-| 🎨 品牌设计 | 全套VI | 120h | ¥30,000-50,000 |
-| 🎮 3D展示 | 产品建模 | 100h | ¥25,000-40,000 |
-| 📲 APP开发 | 原生双端 | 400h | ¥100,000-150,000 |
+```
+========================================
+         Client Requirements Report
+========================================
+
+Basic Information
+  Client: ABC Technology
+  Evaluated: 2026/3/11 16:20:00
+  Status: Pending
+
+Project Analysis
+  Type: Website Development
+  
+  Key Features:
+    - Content Management
+    - Search Functionality
+    - Analytics
+
+Estimation
+  Estimated Hours: 92 hours
+  Quote Range: CNY 18,000 - 30,000
+
+Clarification Questions
+  1. What is the expected delivery timeline?
+  2. Are there reference sites or competitors?
+  3. Is a CMS backend required?
+  4. Is SEO optimization needed?
+
+Reference
+  Matched Project: Corporate Website + Responsive Design
+  Base Quote: CNY 15,000 - 25,000
+
+========================================
+```
 
 ---
 
-## 🎯 开发计划
+## Project Structure
 
-- [ ] 🔮 集成真实AI API（OpenAI/GLM等）进行更智能的需求解析
-- [ ] 📚 支持从飞书读取历史项目进行更精准的匹配
-- [ ] 🏷️ 添加更多项目类型和功能关键词
-- [ ] 📄 支持导出PDF格式的正式报价单
-- [ ] 🖥️ 添加Web界面，支持在线评估
+```
+client-evaluator/
+├── src/
+│   └── evaluator.js          # Core evaluation engine
+├── test/
+│   ├── test-cases.json       # Test cases
+│   └── examples/             # Sample requirements
+├── reports/                  # Generated reports (auto-created)
+├── docs/                     # Documentation and assets
+├── package.json
+├── .env.example
+└── README.md
+```
 
 ---
 
-## 📄 License
+## Roadmap
 
-MIT © [Visularity](https://visularity.cn)
+- [ ] Integrate AI APIs (OpenAI/GLM) for smarter requirement parsing
+- [ ] Import historical projects from Feishu for better matching
+- [ ] Add more project types and feature keywords
+- [ ] Export PDF format for formal quotes
+- [ ] Web interface for online evaluation
 
 ---
 
-<div align="center">
-  
-  **[⬆ 回到顶部](#-目录)**
-  
-  Made with ❤️ by Visularity Team
-  
-</div>
+## License
+
+MIT
+
+---
+
+Built by [Visularity](https://visularity.cn)
