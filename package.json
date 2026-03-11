@@ -1,0 +1,26 @@
+{
+  "name": "client-evaluator",
+  "version": "1.0.0",
+  "description": "客户需求快速评估器 - AI驱动的项目需求分析和报价工具",
+  "main": "src/evaluator.js",
+  "scripts": {
+    "start": "node src/evaluator.js",
+    "test": "node src/evaluator.js --test",
+    "interactive": "node src/evaluator.js --interactive",
+    "example:website": "node src/evaluator.js '示例客户' 'test/examples/website.txt'",
+    "example:miniapp": "node src/evaluator.js '示例客户' 'test/examples/miniapp.txt'"
+  },
+  "keywords": [
+    "client",
+    "evaluator",
+    "requirements",
+    "pricing",
+    "feishu",
+    "bitable"
+  ],
+  "author": "Visularity",
+  "license": "MIT",
+  "engines": {
+    "node": ">=16.0.0"
+  }
+}
